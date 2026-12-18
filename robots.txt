@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://greatlts3278-tech.github.io/chunggubrief/sitemap.xml

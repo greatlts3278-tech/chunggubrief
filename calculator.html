@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>실손의료비 자기부담금 참고 계산기 — 청구브리프</title>
+<meta name="description" content="가입 세대(1~5세대)와 급여·비급여 의료비를 입력하면 공개된 실손의료보험 표준약관 기준으로 예상 자기부담금과 지급 참고액을 계산합니다. 입력값은 서버로 저장·전송되지 않습니다.">
+<link rel="canonical" href="https://greatlts3278-tech.github.io/chunggubrief/calculator.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="청구브리프 홈">
+      <span class="brand-mark" aria-hidden="true">청</span>
+      <span>청구브리프<small>보험금·보상 3분 브리프</small></span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="index.html">홈</a>
+      <a href="posts/index.html">브리프</a>
+      <a href="calculator.html" aria-current="page">실손 계산기</a>
+      <a href="index.html#kit">PDF 키트</a>
+      <a href="about.html">소개</a>
+      <a href="disclaimer.html">면책·정책</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="section-tight" style="padding-top:38px;">
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="현재 위치"><a href="index.html">홈</a> / 실손의료비 자기부담금 참고 계산기</nav>
+      <p class="kicker">Free Calculator</p>
+      <h1 style="font-size:clamp(1.6rem,3.6vw,2.2rem);">실손의료비 자기부담금 참고 계산기</h1>
+      <p class="lead" style="max-width:52rem;">가입 세대와 이번에 낸 급여·비급여 의료비를 입력하면, 공개된 표준약관과 금융위원회 보도자료의 기준으로 <strong>예상 자기부담금</strong>과 <strong>지급 참고액</strong>을 보여 드립니다.</p>
+      <div class="note-box" style="margin-top:12px;">
+        <strong>입력값은 서버로 저장·전송되지 않으며</strong> 모든 계산은 이 브라우저 안에서만 실행됩니다. 결과는 공개 기준에 따른 <strong>참고값</strong>이며, 실제 보험금은 가입하신 상품의 약관·보험증권·진료비 세부내역서에 따라 달라집니다.
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="wrap">
+      <div class="calc-grid">
+        <form class="card calc-form" id="calc-form" autocomplete="off" onsubmit="return false;">
+          <h2 style="font-size:1.15rem;">내 조건 입력</h2>
+
+          <div class="field">
+            <label for="generation">가입 세대</label>
+            <select id="generation" name="generation">
+              <option value="1">1세대 (2009년 9월 이전 가입)</option>
+              <option value="2">2세대 (2009년 10월 ~ 2017년 3월 가입)</option>
+              <option value="3">3세대 (2017년 4월 ~ 2021년 6월 가입)</option>
+              <option value="4" selected>4세대 (2021년 7월 ~ 2026년 5월 5일 가입)</option>
+              <option value="5">5세대 (2026년 5월 6일 이후 가입)</option>
+            </select>
+            <span class="hint">보험증권의 가입일(계약일)로 대략 구분할 수 있습니다. 정확한 기준은 가입 약관을 확인하세요.</span>
+          </div>
+
+          <div class="field">
+            <label for="variant">세부 유형</label>
+            <select id="variant" name="variant"></select>
+            <span class="hint">세대 안에서도 자기부담률·비급여 특약에 따라 달라집니다.</span>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="visitType">진료 형태</label>
+              <select id="visitType" name="visitType">
+                <option value="inpatient">입원</option>
+                <option value="outpatient" selected>외래(통원)</option>
+                <option value="prescription">처방조제(약국)</option>
+              </select>
+            </div>
+            <div class="field" id="hospital-wrap">
+              <label for="hospital">의료기관 종류</label>
+              <select id="hospital" name="hospital">
+                <option value="clinic" selected>병·의원급(보건소 등 포함)</option>
+                <option value="tertiary">상급종합병원·종합병원</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="covered">급여 본인부담금 (원)</label>
+              <input type="number" id="covered" name="covered" min="0" step="100" inputmode="numeric" value="100000" placeholder="예: 100000">
+              <span class="hint">진료비 계산서·영수증의 '급여 중 본인부담금'. 공단 부담금은 제외합니다.</span>
+            </div>
+            <div class="field">
+              <label for="noncovered">비급여 의료비 (원)</label>
+              <input type="number" id="noncovered" name="noncovered" min="0" step="100" inputmode="numeric" value="500000" placeholder="예: 500000">
+              <span class="hint">영수증의 비급여 항목 합계(상급병실료 차액 포함).</span>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field" id="visits-wrap">
+              <label for="visits">통원 횟수 (외래 방문·처방전 건수)</label>
+              <input type="number" id="visits" name="visits" min="1" step="1" inputmode="numeric" value="1">
+              <span class="hint">통원 공제금액은 1회(1건)당 적용됩니다. 입력한 총액을 횟수로 나누어 계산합니다.</span>
+            </div>
+            <div class="field" id="kbRate-wrap" style="display:none;">
+              <label for="kbRate">건강보험 본인부담률 (%)</label>
+              <input type="number" id="kbRate" name="kbRate" min="0" max="100" step="1" inputmode="numeric" value="20">
+              <span class="hint">5세대 급여 통원에 적용. 진료비 영수증에서 '급여 본인부담금 ÷ (급여 본인부담금 + 급여 공단부담금)'으로 확인합니다. 모르면 20%로 두세요.</span>
+            </div>
+          </div>
+
+          <div class="note-box small">
+            이 계산기는 <strong>실손보험 1건</strong>을 가정합니다. 실손보험에 중복 가입했다면 보험사별로 비례보상(실제 부담한 의료비를 초과하지 않는 범위에서 나누어 지급)될 수 있습니다.
+          </div>
+        </form>
+
+        <aside class="calc-result" aria-live="polite">
+          <h2>계산 결과 <span class="small muted" style="font-weight:500;">(참고값)</span></h2>
+          <div class="result-main">
+            <div class="result-tile">
+              <div class="label">예상 자기부담금</div>
+              <div class="value" id="out-self">—</div>
+            </div>
+            <div class="result-tile teal">
+              <div class="label">예상 보험금(지급 참고액)</div>
+              <div class="value" id="out-payout">—</div>
+            </div>
+          </div>
+          <ul class="result-breakdown" id="out-breakdown"></ul>
+          <ul class="result-breakdown" id="out-notes" style="margin-top:8px;"></ul>
+          <p class="result-note" id="out-gen-note"></p>
+          <p class="result-note">※ 자기부담금 상한(1~3세대 연 200만원 등), 연간 보상한도, 3대 비급여 특약, 중복가입 비례보상, 병원별 감면·할인은 반영하지 않았습니다.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="wrap">
+      <div class="card">
+        <h2 style="font-size:1.2rem;">이 계산기가 가정하는 기준</h2>
+        <div class="two-col">
+          <div>
+            <h3>입원</h3>
+            <ul class="assumption-list">
+              <li>자기부담금 = 급여 본인부담금 × 급여 자기부담률 + 비급여 의료비 × 비급여 자기부담률</li>
+              <li>4세대: 급여 20% · 비급여 30% (금융위원회 2021. 6. 29. 보도자료)</li>
+              <li>5세대: 급여 20% · 비급여 중증 30% · 비중증 50% (금융위원회 2026. 5. 6. 보도자료, 표준약관)</li>
+              <li>1~3세대: 가입 시기·선택형에 따라 급여 10% 또는 20%, 비급여 20% 등</li>
+            </ul>
+          </div>
+          <div>
+            <h3>외래(통원)·처방조제</h3>
+            <ul class="assumption-list">
+              <li>4세대: 급여 max(20%, 1만원(병·의원급)/2만원(상급·종합)), 비급여 max(30%, 3만원)</li>
+              <li>5세대 급여: max(건강보험 본인부담률, 20%, 1만원/2만원)</li>
+              <li>5세대 비급여: 중증 max(30%, 3만원), 비중증 max(50%, 5만원)</li>
+              <li>3세대: max(최소 공제금액(외래 1~2만원, 처방조제 8천원), 자기부담률 적용액)</li>
+              <li>2세대: 회당 공제금액(외래 1~2만원, 처방조제 8천원) 차감 후 보상률 적용</li>
+              <li>1세대: 자기부담률만 반영(통원 공제금액은 상품별 상이)</li>
+            </ul>
+          </div>
+        </div>
+        <p class="small muted" style="margin-top:16px;margin-bottom:0;">근거 자료: 금융감독원 「보험업감독업무시행세칙 [별표15] 표준약관」(2026. 8. 28. 개정), 금융위원회 보도자료(2021. 6. 29. 4세대 실손 출시 / 2026. 5. 6. 5세대 실손 출시). 원문 링크는 <a href="posts/2026-12-18-silson-noncovered-room-charge.html">관련 브리프</a>와 <a href="about.html">소개 페이지</a>에서 확인할 수 있습니다.</p>
+      </div>
+
+      <div class="disclaimer-box">
+        <strong>고정 면책문</strong>
+        이 사이트는 일반 정보 제공 목적이며 법률 자문, 보험 모집·중개, 손해사정, 의료 자문이 아닙니다. 개별 사안은 자격 있는 전문가와 상담하십시오. 이 계산기는 보험금 지급 여부·금액을 확정하거나 대행하지 않으며, 공개 기준에 따른 단순 참고 계산입니다.
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>청구브리프</h3>
+        <p>공식 원문에서 확인한 보험금·보상 정보를 매일 3분 분량으로 정리합니다.</p>
+        <p class="small">편집 원칙과 검증 방법은 <a href="about.html">소개 페이지</a>에서 확인할 수 있습니다.</p>
+      </div>
+      <div>
+        <h3>바로가기</h3>
+        <ul class="footer-links">
+          <li><a href="index.html">홈</a></li>
+          <li><a href="posts/index.html">브리프 전체</a></li>
+          <li><a href="calculator.html">실손 자기부담금 계산기</a></li>
+          <li><a href="about.html">소개·편집 원칙</a></li>
+          <li><a href="disclaimer.html">면책·저작권·개인정보처리방침</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="fixed-disclaimer"><strong>면책문:</strong> 이 사이트는 일반 정보 제공 목적이며 법률 자문, 보험 모집·중개, 손해사정, 의료 자문이 아닙니다. 개별 사안은 자격 있는 전문가와 상담하십시오.</p>
+    <p class="operator-info">운영: 청구브리프 편집팀 · 상호 <span class="placeholder">[상호 입력 예정]</span> · 대표 <span class="placeholder">[성명 입력 예정]</span> · 사업자등록번호 <span class="placeholder">[000-00-00000]</span> · 통신판매업신고 <span class="placeholder">[번호 입력 예정]</span> · 사업장 주소 <span class="placeholder">[주소 입력 예정]</span> · 문의 <span class="placeholder">[이메일 입력 예정]</span><br>※ 판매·광고 개시 전에 전자상거래법상 사업자 정보와 환불 정책을 최종 입력해야 합니다.</p>
+  </div>
+</footer>
+
+<script src="assets/calculator.js" defer></script>
+</body>
+</html>
