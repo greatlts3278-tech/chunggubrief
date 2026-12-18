@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 보험금 청구 삭감 방어 · 반려 대응 인터랙티브 키트</title>
+  <style>
+    :root {
+      --navy: #0f1e36;
+      --blue: #1d4ed8;
+      --blue-bg: #eff6ff;
+      --gold: #b4882a;
+      --gold-bg: #fffbeb;
+      --green: #047857;
+      --green-bg: #ecfdf5;
+      --red: #b91c1c;
+      --red-bg: #fef2f2;
+      --slate: #111827;
+      --muted: #475569;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --border: #cbd5e1;
+      --scale: 1;
+    }
+    body.large-text { --scale: 1.22; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--slate);
+      font-size: calc(16px * var(--scale));
+      line-height: 1.6;
+    }
+    .topbar {
+      background: var(--navy);
+      color: #fff;
+      padding: 14px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+    }
+    .topbar-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand { font-weight: 800; font-size: calc(16px * var(--scale)); }
+    .brand small { display: block; font-weight: 400; font-size: calc(11px * var(--scale)); color: #fde68a; }
+    .font-btn {
+      background: #1e3a5f;
+      color: #fff;
+      border: 1px solid #60a5fa;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: calc(13px * var(--scale));
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .font-btn.active { background: var(--gold); color: var(--navy); border-color: var(--gold); }
+
+    .container { max-width: 720px; margin: 18px auto 60px; padding: 0 14px; }
+    .safe-pill {
+      background: #e0f2fe;
+      color: #075985;
+      border: 1px solid #7dd3fc;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: calc(12.5px * var(--scale));
+      font-weight: 600;
+      display: inline-block;
+      margin-bottom: 14px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(15,30,54,0.05);
+    }
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 8px;
+      font-weight: 700;
+      font-size: calc(13.5px * var(--scale));
+      color: var(--muted);
+      cursor: pointer;
+      text-align: center;
+    }
+    .tab-btn.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+
+    h2 { margin: 0 0 10px; font-size: calc(19px * var(--scale)); color: var(--navy); }
+    h3 { margin: 14px 0 8px; font-size: calc(16px * var(--scale)); color: var(--navy); }
+    p { margin: 0 0 10px; }
+
+    .opt-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 12px 0;
+    }
+    @media (max-width: 520px) { .opt-grid { grid-template-columns: 1fr; } }
+    .opt-btn {
+      background: #f8fafc;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: left;
+      cursor: pointer;
+      font-size: calc(14.5px * var(--scale));
+      font-weight: 600;
+      color: var(--slate);
+      transition: all 0.15s;
+    }
+    .opt-btn small { display: block; font-weight: 400; color: var(--muted); margin-top: 4px; font-size: calc(12.5px * var(--scale)); }
+    .opt-btn.selected {
+      background: var(--blue-bg);
+      border-color: var(--blue);
+      color: var(--navy);
+      box-shadow: 0 0 0 2px rgba(29,78,216,0.15);
+    }
+
+    .nav-row { display: flex; justify-content: space-between; gap: 10px; margin-top: 16px; }
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 13px 18px;
+      font-size: calc(15px * var(--scale));
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--blue); color: #fff; flex: 1; }
+    .btn-secondary { background: #e2e8f0; color: var(--navy); }
+    .btn-copy {
+      background: var(--navy);
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: none;
+      font-size: calc(13.5px * var(--scale));
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    .box {
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin: 10px 0;
+      border: 1px solid;
+    }
+    .box-blue { background: var(--blue-bg); border-color: #93c5fd; }
+    .box-warn { background: var(--gold-bg); border-color: #f59e0b; }
+    .box-green { background: var(--green-bg); border-color: #34d399; }
+    .box-red { background: var(--red-bg); border-color: #fca5a5; }
+
+    .progress {
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+    .progress-bar {
+      height: 100%;
+      background: var(--blue);
+      transition: width 0.25s;
+    }
+
+    .lock-wrap {
+      max-width: 460px;
+      margin: 48px auto;
+      padding: 0 16px;
+    }
+    input[type="text"] {
+      width: 100%;
+      padding: 13px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      font-size: calc(16px * var(--scale));
+      margin: 10px 0;
+    }
+    .hidden { display: none !important; }
+    .footer-note {
+      font-size: calc(12px * var(--scale));
+      color: var(--muted);
+      text-align: center;
+      margin-top: 24px;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        청구브리프 실전 키트
+        <small>현직 손해사정사 실무 설계 · 개인정보 입력 없음</small>
+      </div>
+      <button class="font-btn" id="fontToggle" onclick="toggleFont()">가+ 큰 글씨</button>
+    </div>
+  </div>
+
+  <!-- 구매자 접속 코드 잠금 화면 -->
+  <div id="lockScreen" class="lock-wrap">
+    <div class="card">
+      <h2>🔒 구매자 전용 실전 웹 템플릿</h2>
+      <p>스마트스토어·크몽 구매 후 안내받으신 <b>접속 코드</b>를 입력해 주세요.</p>
+      <input type="text" id="accessCode" placeholder="접속 코드 입력 (예: 2026CARE)" />
+      <button class="btn btn-primary" style="width:100%;" onclick="unlock()">입장하기</button>
+      <p id="lockErr" style="color:var(--red); font-size:13px; margin-top:8px;" class="hidden">접속 코드가 올바르지 않습니다. 안내 문자를 확인해 주세요.</p>
+      <hr style="border:none; border-top:1px solid var(--border); margin:16px 0;" />
+      <button class="btn btn-secondary" style="width:100%; font-size:13.5px;" onclick="demoUnlock()">👀 미리보기 체험 모드로 열기</button>
+    </div>
+  </div>
+
+  <!-- 메인 앱 화면 -->
+  <div id="mainApp" class="container hidden">
+    <div class="safe-pill">🛡️ 이름·주민번호·증권번호 입력 없음 · 내 기기에서만 즉시 안내</div>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab(0)">1. 60초 서류·반려 진단</button>
+      <button class="tab-btn" onclick="switchTab(1)">2. 삭감·반려 대응 문장</button>
+      <button class="tab-btn" onclick="switchTab(2)">3. 용어사전 &amp; 2차점검</button>
+    </div>
+
+    <!-- TAB 1: 한 화면 한 질문 위저드 -->
+    <div id="tab0">
+      <div class="card" id="wizardCard">
+        <div class="progress"><div class="progress-bar" id="progBar" style="width:25%"></div></div>
+        <div id="stepArea"></div>
+      </div>
+      <div class="card hidden" id="resultArea"></div>
+    </div>
+
+    <!-- TAB 2: 삭감·반려·의료자문 대응 문장 생성기 -->
+    <div id="tab1" class="hidden">
+      <div class="card">
+        <h2>보험사가 어떤 안내를 했나요?</h2>
+        <p>상황을 선택하면 <b>지금 절대 하면 안 되는 행동</b>과 <b>복사해 보낼 요청 문장</b>을 바로 만들어 드립니다.</p>
+        <div class="opt-grid">
+          <button class="opt-btn" onclick="showDispute('docs', this)">📄 추가서류 보완 요청<small>진료기록·소견서 등을 더 내라고 함</small></button>
+          <button class="opt-btn" onclick="showDispute('consult', this)">🩺 의료자문 동의서 요구<small>제3의 병원 자문에 서명하라고 함</small></button>
+          <button class="opt-btn" onclick="showDispute('cut', this)">✂️ 일부 삭감 지급<small>청구한 금액보다 적게 입금됨</small></button>
+          <button class="opt-btn" onclick="showDispute('deny', this)">🚫 부지급(거절) 통보<small>약관상 면책·해당 없음이라고 함</small></button>
+        </div>
+        <div id="disputeOut" class="hidden"></div>
+      </div>
+    </div>
+
+    <!-- TAB 3: 용어사전 & 지급 이후 2차 점검 연결 -->
+    <div id="tab2" class="hidden">
+      <div class="card">
+        <h2>📖 1분 쉬운 보험 용어 사전</h2>
+        <div class="box box-blue"><b>실손24</b><br/>병원·약국에 안 가도 앱으로 실손보험을 청구하는 공식 전산망. 단, <b>진단서·수술기록지</b>는 직접 발급해야 하는 경우가 많습니다.</div>
+        <div class="box box-blue"><b>진료비 세부내역서</b><br/>어느 검사·주사·비급여에 얼마를 썼는지 적힌 표. 영수증만 내면 보완 요청 1순위입니다.</div>
+        <div class="box box-blue"><b>질병분류기호 (병명 코드)</b><br/>알파벳+숫자 조합(예: J06, M54). 이게 빠진 처방전은 보험사가 거절할 수 있습니다.</div>
+        <div class="box box-warn"><b>소멸시효 3년 (상법 제662조)</b><br/>청구권을 행사할 수 있게 된 날부터 <b>원칙적으로 3년</b>입니다. 사고·진단을 뒤늦게 알게 된 경우 등 예외가 있으니 경과 전후라도 꼭 확인하세요.</div>
+      </div>
+      <div class="card">
+        <h2>🔍 이미 보험금을 받으셨나요?</h2>
+        <p>지급액이 예상보다 적거나 일부 삭감되었다면, <b>지급 이후 셀프점검</b>을 함께 진행해 보세요.</p>
+        <a href="https://muse.ai/s/boheomgeum-selpeujeomgeom-tempeulris-hxe6xfqxyxonxmjh/suGFWRt74a_l3hnJPEhuVdzxR3uIZlaDMO46a4qy4-E" target="_blank" style="text-decoration:none;">
+          <button class="btn btn-primary" style="width:100%;">지급 이후 셀프점검 템플릿 열기 →</button>
+        </a>
+      </div>
+    </div>
+
+    <div class="footer-note">
+      ※ 본 웹 템플릿은 가입자 및 가족이 직접 서류를 준비하고 심사 결과를 점검하도록 돕는 일반 참고용 도구입니다.<br/>
+      실제 지급 여부와 금액은 개별 약관 및 진료 내용에 따라 달라지며, 본 도구는 보험금 지급을 보장하거나 청구 대행을 제공하지 않습니다.<br/>
+      © 2026 청구브리프 · 무단 복제 및 링크 재배포 금지
+    </div>
+  </div>
+
+  <script>
+    const VALID_CODES = ["2026CARE", "CHUNGGU2026", "VIP2026"];
+    const state = { step: 0, care: "", silson24: "", actor: "", docs: [] };
+
+    function toggleFont() {
+      document.body.classList.toggle("large-text");
+      const btn = document.getElementById("fontToggle");
+      btn.classList.toggle("active");
+      btn.textContent = document.body.classList.contains("large-text") ? "가 기본 글씨" : "가+ 큰 글씨";
+    }
+
+    function unlock() {
+      const v = document.getElementById("accessCode").value.trim().toUpperCase();
+      if (VALID_CODES.includes(v)) {
+        document.getElementById("lockScreen").classList.add("hidden");
+        document.getElementById("mainApp").classList.remove("hidden");
+        renderStep();
+      } else {
+        document.getElementById("lockErr").classList.remove("hidden");
+      }
+    }
+    function demoUnlock() {
+      document.getElementById("lockScreen").classList.add("hidden");
+      document.getElementById("mainApp").classList.remove("hidden");
+      renderStep();
+    }
+
+    function switchTab(idx) {
+      [0,1,2].forEach(i => {
+        document.getElementById("tab"+i).classList.toggle("hidden", i !== idx);
+        document.querySelectorAll(".tab-btn")[i].classList.toggle("active", i === idx);
+      });
+    }
+
+    function renderStep() {
+      const area = document.getElementById("stepArea");
+      const prog = document.getElementById("progBar");
+      document.getElementById("wizardCard").classList.remove("hidden");
+      document.getElementById("resultArea").classList.add("hidden");
+
+      if (state.step === 0) {
+        prog.style.width = "25%";
+        area.innerHTML = `
+          <h2>Q1. 이번에 어떤 진료를 받으셨나요?</h2>
+          <p>가장 가까운 상황 하나를 골라 주세요.</p>
+          <div class="opt-grid">
+            <button class="opt-btn ${state.care==='outpatient'?'selected':''}" onclick="pick('care','outpatient',1)">🏥 통원 · 약국<small>외래 진료, 약값 청구</small></button>
+            <button class="opt-btn ${state.care==='inpatient'?'selected':''}" onclick="pick('care','inpatient',1)">🛏️ 입원 치료<small>병실 입원, 1~3일 단기입원 포함</small></button>
+            <button class="opt-btn ${state.care==='surgery'?'selected':''}" onclick="pick('care','surgery',1)">🩺 수술 · 시술<small>용종제거·내시경시술·수술</small></button>
+            <button class="opt-btn ${state.care==='nonpay'?'selected':''}" onclick="pick('care','nonpay',1)">💆 도수 · 비급여<small>도수치료·체외충격파·주사</small></button>
+            <button class="opt-btn ${state.care==='severe'?'selected':''}" onclick="pick('care','severe',1)">🎗️ 암 · 뇌 · 심장<small>중증 진단비·조직검사 건</small></button>
+            <button class="opt-btn ${state.care==='past'?'selected':''}" onclick="pick('care','past',1)">⏳ 과거 3년 내 미청구<small>예전 영수증 재발급 청구</small></button>
+          </div>`;
+      } else if (state.step === 1) {
+        prog.style.width = "50%";
+        area.innerHTML = `
+          <h2>Q2. 병원이 '실손24' 참여기관인가요?</h2>
+          <p>실손24 앱에서 병원이 조회되는지 여부에 따라 준비가 달라집니다.</p>
+          <div class="opt-grid">
+            <button class="opt-btn ${state.silson24==='yes'?'selected':''}" onclick="pick('silson24','yes',2)">📱 예, 실손24에 나옵니다<small>전자전송 가능 기관</small></button>
+            <button class="opt-btn ${state.silson24==='no'?'selected':''}" onclick="pick('silson24','no',2)">📄 아니오 / 잘 모릅니다<small>직접 서류 발급·사진 제출</small></button>
+          </div>
+          <div class="nav-row"><button class="btn btn-secondary" onclick="goStep(0)">← 이전</button></div>`;
+      } else if (state.step === 2) {
+        prog.style.width = "75%";
+        area.innerHTML = `
+          <h2>Q3. 누가 직접 청구하시나요?</h2>
+          <p>가족이 대신 청구할 경우 위임 서류가 추가로 필요합니다.</p>
+          <div class="opt-grid">
+            <button class="opt-btn ${state.actor==='self'?'selected':''}" onclick="pick('actor','self',3)">🙋 본인 직접 청구<small>내 보험을 내가 직접 접수</small></button>
+            <button class="opt-btn ${state.actor==='family'?'selected':''}" onclick="pick('actor','family',3)">👨‍👩‍👧 부모님·가족 대신 청구<small>자녀·배우자가 직접 대리청구</small></button>
+          </div>
+          <div class="nav-row"><button class="btn btn-secondary" onclick="goStep(1)">← 이전</button></div>`;
+      } else if (state.step === 3) {
+        prog.style.width = "100%";
+        const list = [
+          ["receipt", "A4 진료비 계산서·영수증"],
+          ["detail", "진료비 세부내역서"],
+          ["code", "병명 코드 포함 처방전/진료확인서"],
+          ["diag", "진단서 / 입퇴원확인서"],
+          ["record", "수술기록지 / 조직검사·판독지"]
+        ];
+        area.innerHTML = `
+          <h2>Q4. 지금 손에 있는 서류를 모두 눌러 주세요</h2>
+          <p>아직 병원에 가기 전이라면 아무것도 선택하지 않고 결과 보기를 눌러도 됩니다.</p>
+          <div class="opt-grid">
+            ${list.map(([k, lbl]) => `
+              <button class="opt-btn ${state.docs.includes(k)?'selected':''}" onclick="toggleDoc('${k}', this)">${lbl}</button>
+            `).join("")}
+          </div>
+          <div class="nav-row">
+            <button class="btn btn-secondary" onclick="goStep(2)">← 이전</button>
+            <button class="btn btn-primary" onclick="showResult()">내 맞춤 처방전 보기 →</button>
+          </div>`;
+      }
+    }
+
+    function pick(key, val, next) {
+      state[key] = val;
+      state.step = next;
+      renderStep();
+    }
+    function goStep(s) { state.step = s; renderStep(); }
+    function toggleDoc(k, btn) {
+      if (state.docs.includes(k)) state.docs = state.docs.filter(x => x !== k);
+      else state.docs.push(k);
+      btn.classList.toggle("selected");
+    }
+
+    function showResult() {
+      document.getElementById("wizardCard").classList.add("hidden");
+      const res = document.getElementById("resultArea");
+      res.classList.remove("hidden");
+
+      const needMap = {
+        outpatient: ["receipt", "detail", "code"],
+        inpatient: ["receipt", "detail", "diag"],
+        surgery: ["receipt", "detail", "diag", "record"],
+        nonpay: ["receipt", "detail", "code"],
+        severe: ["receipt", "detail", "diag", "record"],
+        past: ["receipt", "detail", "code"]
+      };
+      const labelMap = {
+        receipt: "A4 진료비 계산서·영수증 (카드 영수증 불가)",
+        detail: "진료비 세부내역서 (비급여 항목 확인용)",
+        code: "질병분류기호(병명 코드) 포함 처방전 또는 진료확인서",
+        diag: "진단서 또는 입퇴원확인서 (병원 직인 필수)",
+        record: "수술기록지·조직검사 병리결과지·영상판독지 사본"
+      };
+      const riskMap = {
+        outpatient: "통원 10만 원 초과 또는 상해 진료는 '초진 경위'가 적힌 진료확인서를 챙기면 보완 요청을 줄일 수 있습니다.",
+        inpatient: "1~3일 단기 입원은 '단순 검사 목적'으로 오해받아 통원 처리될 수 있으니 입원 치료 경과 기록을 확인하세요.",
+        surgery: "진단서만 내면 수술비 특약이 누락될 수 있습니다. 구체적 수술 명칭이 적힌 수술확인서/수술기록지를 함께 챙기세요.",
+        nonpay: "도수·체외충격파 반복 치료는 진료기록지에 '통증 변화·의학적 필요성' 소견이 없으면 삭감 사유가 되기 쉽습니다.",
+        severe: "경계성 종양·제자리암·용종은 진단서보다 '조직검사 병리결과지'의 코드와 침윤 깊이로 지급액이 크게 갈립니다.",
+        past: "치료일·진단일 등 청구 가능일부터 원칙 3년(상법 제662조, 예외 있음) 이내라면 병원·약국 재발급으로 청구 가능합니다."
+      };
+      const cardMsgMap = {
+        outpatient: "보험사에 제출하려고 합니다. 질병분류기호(병명 코드)가 들어간 처방전(또는 진료확인서)과 A4 진료비 영수증, 진료비 세부내역서를 함께 발급해 주세요.",
+        inpatient: "보험사 제출용 입퇴원확인서, A4 진료비 영수증, 세부내역서와 입원 치료 경과가 적힌 진료확인서(또는 소견서)를 부탁드립니다.",
+        surgery: "보험사 제출용 진단서(수술명 포함)와 A4 영수증·세부내역서, 그리고 의무기록실에서 수술기록지 사본을 함께 발급해 주세요.",
+        nonpay: "보험사 제출용으로 질병분류기호가 적힌 진료확인서, 비급여 항목과 횟수가 나온 세부내역서, 치료 경과가 적힌 진료기록지 사본을 부탁드립니다.",
+        severe: "보험사 제출용 진단서(주상병 코드·최초 확진일 포함)와 의무기록실에서 조직검사 병리결과지·영상판독지 사본을 함께 뽑아 주세요.",
+        past: "예전 진료분 보험금을 청구하려고 합니다. 202O년 O월 O일~O월 O일 진료분의 A4 영수증, 세부내역서, 병명 코드 포함 진료확인서를 재발급해 주세요."
+      };
+
+      const required = needMap[state.care];
+      const missing = required.filter(x => !state.docs.includes(x));
+      const silsonTxt = state.silson24 === "yes"
+        ? (["outpatient","past"].includes(state.care)
+            ? "✅ <b>실손24 앱 전자청구 가능 대상</b>입니다. 단, 앱에서 조회되지 않는 서류나 정액 보험(진단비·수술비)은 직접 발급해 첨부하세요."
+            : "⚠️ 실손24 참여 병원이어도 <b>진단서·수술기록지·병리결과지</b> 등 별도 서류는 원무과·의무기록실에서 직접 발급해야 합니다.")
+        : "📄 실손24 미참여(또는 미확인)이므로 아래 누락 서류를 직접 발급받아 보험사 앱/팩스로 제출하세요.";
+
+      const famHtml = state.actor === "family"
+        ? `<div class="box box-warn"><b>👨‍👩‍👧 가족 직접 대리청구 추가 서류</b><br/>• 가족관계증명서(상세) + 대리인 신분증 + 보험사 위임장(<b>반드시 피보험자 본인 자필 서명 또는 도장</b>)</div>`
+        : "";
+
+      const copyTxt = cardMsgMap[state.care];
+
+      res.innerHTML = `
+        <h2>📋 나만의 청구 처방전</h2>
+        <div class="box box-blue">${silsonTxt}</div>
+        ${missing.length === 0
+          ? `<div class="box box-green"><b>🎉 기본 필수 서류가 모두 준비되었습니다!</b><br/>사진 찍을 때 네 모서리가 잘리지 않고 직인(도장)이 선명한지 확인 후 제출하세요.</div>`
+          : `<div class="box box-red"><b>🚨 지금 빠진 서류 (${missing.length}건)</b><br/>${missing.map(m => "• " + labelMap[m]).join("<br/>")}</div>`
+        }
+        <div class="box box-warn"><b>🛡️ 손해사정사 삭감·보완 방어 포인트</b><br/>${riskMap[state.care]}</div>
+        ${famHtml}
+        <h3>🏥 병원 창구에 그대로 보여주세요</h3>
+        <div class="box box-blue" style="font-size:calc(16.5px * var(--scale)); font-weight:700;">"${copyTxt}"</div>
+        <button class="btn-copy" onclick="copyText('${copyTxt.replace(/'/g, "\\'")}', this)">📋 창구 요청 문장 복사하기</button>
+        <div class="nav-row">
+          <button class="btn btn-secondary" onclick="goStep(0)">처음부터 다시</button>
+          <button class="btn btn-primary" onclick="switchTab(1)">삭감·반려 대응 문장 보기 →</button>
+        </div>
+      `;
+    }
+
+    function showDispute(type, btn) {
+      document.querySelectorAll("#tab1 .opt-btn").forEach(b => b.classList.remove("selected"));
+      btn.classList.add("selected");
+      const map = {
+        docs: {
+          dont: "전화로만 '뭐가 빠졌는지' 듣고 대충 넘기지 마세요.",
+          steps: "1) 어떤 약관 조항 때문에 어떤 서류가 필요한지 문자로 요청 → 2) 비급여·입원은 주치의 소견서 보완",
+          msg: "안녕하세요, 피보험자 OOO입니다. 금번 청구 건과 관련해 추가 서류를 요청하신 구체적인 심사 사유와 근거 약관 조항을 문자 또는 이메일로 안내 부탁드립니다."
+        },
+        consult: {
+          dont: "보험사가 보낸 '의료자문 동의서'에 내용 확인 없이 바로 서명하지 마세요.",
+          steps: "1) 자문 목적과 질문지 원문 사전 열람 요청 → 2) 자문 병원 선정 협의 가능 여부 확인 → 3) 자문 결과 전체 공유 약속 확인",
+          msg: "안녕하세요, 피보험자 OOO입니다. 의료자문 동의 여부를 결정하기 전에 자문이 필요한 구체적 쟁점, 자문 의뢰 질문지 원문, 그리고 자문 결과 회신본 전체 공유 여부를 먼저 서면으로 안내 부탁드립니다."
+        },
+        cut: {
+          dont: "'원래 이만큼만 나온다'는 구두 설명만 듣고 포기하지 마세요.",
+          steps: "1) 지급 내역서 및 삭감 항목별 산정 근거 서면 요청 → 2) 누락 서류·주치의 소견 보완 후 이의제기 → 3) 지급 이후 2차 점검",
+          msg: "안녕하세요, 피보험자 OOO입니다. 이번 보험금 지급 건 중 일부 감액·불인정된 항목에 대해, 세부 산정 내역과 근거 약관 조항을 문자 또는 이메일로 회신 부탁드립니다."
+        },
+        deny: {
+          dont: "부지급 통보를 받자마자 재청구를 포기하지 마세요.",
+          steps: "1) 부지급 사유서(약관 조항 포함) 수령 → 2) 주치의 소견·병리결과지 등 반박 근거 점검 → 3) 금융감독원 민원 또는 손해사정 전문가 초기 상담",
+          msg: "안녕하세요, 피보험자 OOO입니다. 금번 부지급(면책) 결정의 구체적인 의료적·약관상 근거를 명시한 심사 결과 안내서를 서면(문자·이메일)으로 발송 부탁드립니다."
+        }
+      };
+      const d = map[type];
+      const out = document.getElementById("disputeOut");
+      out.classList.remove("hidden");
+      out.innerHTML = `
+        <div class="box box-red"><b>⚠️ 지금 절대 하지 마세요</b><br/>${d.dont}</div>
+        <div class="box box-blue"><b>✅ 대응 순서</b><br/>${d.steps}</div>
+        <h3>📩 보험사 담당자용 복사용 요청 문장</h3>
+        <div class="box box-green" style="font-weight:600;">"${d.msg}"</div>
+        <button class="btn-copy" onclick="copyText('${d.msg.replace(/'/g, "\\'")}', this)">📋 보험사 요청 문장 복사하기</button>
+      `;
+    }
+
+    function copyText(txt, btn) {
+      navigator.clipboard.writeText(txt).then(() => {
+        const old = btn.textContent;
+        btn.textContent = "✅ 복사 완료! 바로 붙여넣으세요";
+        setTimeout(() => btn.textContent = old, 1800);
+      });
+    }
+  </script>
+</body>
+</html>
