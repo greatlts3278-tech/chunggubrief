@@ -224,12 +224,16 @@
   <div id="lockScreen" class="lock-wrap">
     <div class="card">
       <h2>🔒 구매자 전용 실전 웹 템플릿</h2>
-      <p>스마트스토어·크몽 구매 후 안내받으신 <b>접속 코드</b>를 입력해 주세요.</p>
-      <input type="text" id="accessCode" placeholder="접속 코드 입력 (예: 2026CARE)" />
+      <p>스마트스토어·크몽 구매 후 PDF 워크북 또는 안내 문자에서 확인하신 <b>접속 코드</b>를 입력해 주세요.</p>
+      <input type="text" id="accessCode" placeholder="접속 코드 입력" />
       <button class="btn btn-primary" style="width:100%;" onclick="unlock()">입장하기</button>
-      <p id="lockErr" style="color:var(--red); font-size:13px; margin-top:8px;" class="hidden">접속 코드가 올바르지 않습니다. 안내 문자를 확인해 주세요.</p>
-      <hr style="border:none; border-top:1px solid var(--border); margin:16px 0;" />
-      <button class="btn btn-secondary" style="width:100%; font-size:13.5px;" onclick="demoUnlock()">👀 미리보기 체험 모드로 열기</button>
+      <p id="lockErr" style="color:var(--red); font-size:13px; margin-top:8px;" class="hidden">접속 코드가 올바르지 않습니다. 구매 안내 문자를 확인해 주세요.</p>
+      <div class="box box-blue" style="font-size:12.5px; margin-top:14px; line-height:1.55;">
+        <b>안내 및 이용 조건 (2026년 12월 기준)</b><br/>
+        • 구매일로부터 12개월간 모바일·PC에서 자유롭게 이용 가능합니다.<br/>
+        • 본 도구는 일반적인 서류 준비·소통 보조용 교육 자료이며, 개별 사건의 보험금 지급 여부·손해액을 확정 판단하지 않습니다.<br/>
+        • 디지털 상품 특성상 접속 코드 확인·열람 후에는 단순 변심 환불이 제한되며, 무단 공유·배포를 금합니다.
+      </div>
     </div>
   </div>
 
@@ -463,6 +467,14 @@
         ? "assets/sample_diagnosis_pathology.png"
         : (state.care === "outpatient" || state.care === "past" ? "assets/sample_prescription_code.png" : "assets/sample_receipt_detail.png");
 
+      const fullSummary = [
+        "[청구브리프 나만의 청구 처방전]",
+        "- 실손24 안내: " + silsonTxt.replace(/<[^>]+>/g, ""),
+        missing.length === 0 ? "- 기본 서류: 모두 준비됨" : "- 빠진 서류(" + missing.length + "건): " + missing.map(m => labelMap[m]).join(", "),
+        "- 삭감·보완 방어 포인트: " + riskMap[state.care],
+        "- 병원 창구 요청 문장: " + copyTxt
+      ].join("\\n");
+
       res.innerHTML = `
         <h2>📋 나만의 청구 처방전</h2>
         <div class="box box-blue">${silsonTxt}</div>
@@ -476,12 +488,22 @@
         <img src="${sampleImg}" alt="서류 견본" style="width:100%; border-radius:10px; border:1px solid #cbd5e1; margin:6px 0 12px;" />
         <h3>🏥 병원 창구에 그대로 보여주세요</h3>
         <div class="box box-blue" style="font-size:calc(16.5px * var(--scale)); font-weight:700;">"${copyTxt}"</div>
-        <button class="btn-copy" onclick="copyText('${copyTxt.replace(/'/g, "\\'")}', this)">📋 창구 요청 문장 복사하기</button>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:8px;">
+          <button class="btn-copy" onclick="copyText('${copyTxt.replace(/'/g, "\\'")}', this)">📋 창구 문장 복사</button>
+          <button class="btn-copy" style="background:var(--blue);" onclick="copyFullSummary(this)">📄 처방전 전체 복사</button>
+          <button class="btn-copy" style="background:#334155;" onclick="window.print()">🖨️ 인쇄 / PDF 저장</button>
+        </div>
+        <p style="font-size:12px; color:var(--muted); margin-top:12px;">※ 본 안내는 일반적 서류 준비 참고용이며, 실제 보험금 지급 여부는 가입 약관·증권·진료기록에 따라 달라질 수 있습니다. (2026년 12월 기준 · 이태수 손해사정사)</p>
         <div class="nav-row">
           <button class="btn btn-secondary" onclick="goStep(0)">처음부터 다시</button>
           <button class="btn btn-primary" onclick="switchTab(1)">삭감·반려 대응 문장 보기 →</button>
         </div>
       `;
+      window._lastFullSummary = fullSummary;
+    }
+
+    function copyFullSummary(btn) {
+      copyText(window._lastFullSummary || "", btn);
     }
 
     function showDispute(type, btn) {
